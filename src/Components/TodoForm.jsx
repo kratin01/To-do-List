@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useTodo } from '../context/Todocontext';
 
 function TodoForm() {
@@ -10,9 +10,9 @@ function TodoForm() {
     const add=((e)=>{
         e.preventDefault()
 
-        if(!todo) return
+        if(!todo.trim()) return
 
-        addtodo({todo,completed:false})
+        addtodo({todo: todo.trim(),completed:false})
         settodo("")
     })
 
@@ -20,8 +20,8 @@ function TodoForm() {
         <form onSubmit={add}  className="flex">
             <input
                 type="text"
-                placeholder="Write Todo..."
-                className="w-full border border-black/10 rounded-l-lg px-3 outline-none duration-150 bg-[#F4EEFF] py-1.5"
+                aria-label="New task" placeholder="What needs doing?"
+                className="w-full min-w-0 border border-black/10 rounded-l-lg px-3 outline-none duration-150 bg-[#F4EEFF] py-1.5"
                 value={todo}
                 onChange={(e)=>settodo(e.target.value)}
             />
@@ -33,4 +33,3 @@ function TodoForm() {
 }
 
 export default TodoForm;
-
